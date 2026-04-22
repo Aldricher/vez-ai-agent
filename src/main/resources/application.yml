@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: vez-ai-agent
+  profiles:
+    active: local
+  ai:
+    dashscope:
+      api-key: "sk-95d501546ee041419030264bed5274a7"
+      base-url: https://dashscope.aliyuncs.com
+      chat:
+        options:
+          connect-timeout: 300000
+          read-timeout: 300000
+          model: qwen-plus
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1024
+        max-document-batch-size: 10 # DashScope API限制：单次batch最大10个文档
+  datasource:
+    url: jdbc:postgresql://rm-cn-mis4qt8s10002hbo.rwlb.rds.aliyuncs.com:5432/vez_ai_agent_db
+    username: vez_ai_agent
+    password: Vez123456
+
+app:
+  http:
+    connect-timeout: 10000
+    read-timeout: 30000        # 单位：秒，建议 180~300 秒（3~5 分钟）
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+# springdoc-openapi ??????
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.vez.vezaiagent.controller
+# knife4j???????????????
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
